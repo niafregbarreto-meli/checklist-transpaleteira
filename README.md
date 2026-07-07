@@ -142,6 +142,31 @@ Para melhorias, abra um pull request com:
 - Testes aplicáveis
 - Documentação atualizada
 
+## 📤 Deploy no Grid (Mercado Livre)
+
+Para fazer upload deste checklist ao **Grid** (plataforma de Mercado Livre):
+
+### Rápido (1 minuto)
+
+```bash
+# 1. Gere um token em: https://grid.adminml.com/my → Configurações → API Tokens
+
+# 2. Instale dependências
+pip install requests
+
+# 3. Faça upload
+python3 upload-to-grid.py --token "seu_token_aqui"
+```
+
+Pronto! Seu checklist estará disponível em uma URL compartilhável.
+
+**[→ Guia Completo de Deploy](GRID_DEPLOYMENT.md)**
+
+### Arquivos para Grid
+
+- `checklist-standalone.html` - Versão autocontendida (recomendada para upload)
+- `upload-to-grid.py` - Script Python para automatizar o upload
+
 ## 📞 Suporte
 
 Contate o time de Operações Um para dúvidas ou sugestões.
@@ -154,4 +179,5 @@ Mercado Livre - Uso Interno
 
 **Versão**: 1.0.0  
 **Última atualização**: 2024-01-15  
-**Mantidor**: Operações Um - Segurança & Conformidade
+**Mantidor**: Operações Um - Segurança & Conformidade  
+**Deploy**: Grid Mercado Livre

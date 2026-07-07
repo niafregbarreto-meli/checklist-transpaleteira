@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checklist Transpaleteira - Mercado Livre Operações Um</title>
+    <style>
+        /* ============================================
+           CORES MERCADO LIVRE BRASIL
+           ============================================ */
+        :root {
+            --ml-blue: #3483FA;
+            --ml-yellow: #FFED4E;
+            --ml-dark: #1F2937;
+            --ml-light: #F5F5F5;
+            --ml-white: #FFFFFF;
+            --color-success: #52B552;
+            --color-warning: #F59E0B;
+            --color-error: #EF4444;
+            --color-info: #3B82F6;
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 1.5rem;
+            --spacing-lg: 2rem;
+            --spacing-xl: 3rem;
+            --border-radius: 8px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+                'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e8eef7 100%);
+            color: var(--ml-dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--ml-white);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* HEADER */
+        .header {
+            background: linear-gradient(135deg, var(--ml-blue) 0%, #1f64d6 100%);
+            color: var(--ml-white);
+            padding: var(--spacing-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 237, 78, 0.1);
+            border-radius: 50%;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .subtitle {
+            background: var(--ml-yellow);
+            color: var(--ml-dark);
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        .operation-text {
+            font-size: 0.95rem;
+            opacity: 0.95;
+            margin: 0;
+        }
+
+        /* MAIN CONTENT */
+        .main-content {
+            flex: 1;
+            padding: var(--spacing-lg);
+        }
+
+        .form-header {
+            margin-bottom: var(--spacing-lg);
+            text-align: center;
+        }
+
+        .form-header h2 {
+            font-size: 1.75rem;
+            color: var(--ml-dark);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .form-subtitle {
+            color: #6B7280;
+            font-size: 1rem;
+        }
+
+        /* FORM SECTIONS */
+        .info-section {
+            background: var(--ml-light);
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            color: var(--ml-dark);
+            margin-bottom: var(--spacing-md);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .section-number {
+            background: var(--ml-blue);
+            color: var(--ml-white);
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: var(--spacing-md);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-md);
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: var(--ml-dark);
+            margin-bottom: var(--spacing-xs);
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #E5E7EB;
+            border-radius: var(--border-radius);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--ml-blue);
+            box-shadow: 0 0 0 3px rgba(52, 131, 250, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        /* CHECKLIST SECTIONS */
+        .checklist-section {
+            background: var(--ml-white);
+            border: 2px solid #E5E7EB;
+            border-radius: var(--border-radius);
+            padding: var(--spacing-md);
+            margin-bottom: var(--spacing-md);
+            transition: var(--transition);
+        }
+
+        .checklist-section:hover {
+            border-color: var(--ml-blue);
+            box-shadow: 0 4px 12px rgba(52, 131, 250, 0.1);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-md);
+            padding-bottom: var(--spacing-md);
+            border-bottom: 2px solid #E5E7EB;
+        }
+
+        .section-header h3 {
+            margin: 0;
+        }
+
+        .section-status {
+            display: inline-block;
+            padding: 0.35rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .section-status.ok {
+            background: #E0F2FE;
+            color: #0284C7;
+        }
+
+        .section-status.info {
+            background: #FEF3C7;
+            color: #D97706;
+        }
+
+        .section-status.complete {
+            background: #DCFCE7;
+            color: var(--color-success);
+        }
+
+        .checklist-items {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+        }
+
+        .checklist-item {
+            background: var(--ml-light);
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius);
+            border-left: 4px solid #E5E7EB;
+            transition: var(--transition);
+        }
+
+        .checklist-item:hover {
+            border-left-color: var(--ml-blue);
+            background: #FAFAFA;
+        }
+
+        .checklist-item input:checked + label {
+            color: var(--color-success);
+        }
+
+        .checklist-item input:checked ~ .notes-area {
+            display: block;
+        }
+
+        .checkbox-wrapper {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .checkbox-wrapper input[type="checkbox"] {
+            width: 24px;
+            height: 24px;
+            margin-top: 2px;
+            cursor: pointer;
+            accent-color: var(--ml-blue);
+        }
+
+        .checkbox-wrapper label {
+            cursor: pointer;
+            flex: 1;
+            margin: 0;
+        }
+
+        .item-title {
+            display: block;
+            font-weight: 600;
+            color: var(--ml-dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .item-description {
+            display: block;
+            font-size: 0.85rem;
+            color: #6B7280;
+        }
+
+        .notes-area {
+            display: none;
+            margin-top: var(--spacing-sm);
+            padding-top: var(--spacing-sm);
+            border-top: 1px solid #E5E7EB;
+        }
+
+        .item-notes {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid #D1D5DB;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            resize: vertical;
+            min-height: 60px;
+        }
+
+        .item-notes:focus {
+            outline: none;
+            border-color: var(--ml-blue);
+            box-shadow: 0 0 0 2px rgba(52, 131, 250, 0.1);
+        }
+
+        /* STATUS SECTION */
+        .status-section {
+            margin-bottom: var(--spacing-md);
+        }
+
+        .status-card {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            background: linear-gradient(135deg, #F0F9FF 0%, #E0F2FE 100%);
+            border: 2px solid #BAE6FD;
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius);
+        }
+
+        .status-indicator {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #3B82F6;
+            animation: pulse 2s infinite;
+        }
+
+        .status-indicator.complete {
+            background: #52B552;
+            animation: none;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .status-content h4 {
+            margin: 0 0 0.25rem 0;
+            color: var(--ml-dark);
+        }
+
+        .status-content p {
+            margin: 0;
+            color: #6B7280;
+            font-size: 0.95rem;
+        }
+
+        /* BUTTONS */
+        .button-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .btn {
+            padding: 0.875rem 1.5rem;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--ml-blue) 0%, #1f64d6 100%);
+            color: var(--ml-white);
+            box-shadow: 0 4px 12px rgba(52, 131, 250, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(52, 131, 250, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--ml-light);
+            color: var(--ml-dark);
+            border: 2px solid #D1D5DB;
+        }
+
+        .btn-secondary:hover {
+            background: #E5E7EB;
+        }
+
+        /* SUCCESS MESSAGE */
+        .success-message {
+            background: linear-gradient(135deg, #DCFCE7 0%, #BBFBEE 100%);
+            border: 2px solid var(--color-success);
+            border-radius: var(--border-radius);
+            padding: var(--spacing-lg);
+            text-align: center;
+            animation: slideIn 0.4s ease;
+        }
+
+        .success-message.hidden {
+            display: none;
+        }
+
+        .success-content h3 {
+            color: var(--color-success);
+            margin-bottom: var(--spacing-sm);
+            font-size: 1.3rem;
+        }
+
+        .success-content p {
+            color: #166534;
+            margin-bottom: var(--spacing-md);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* FOOTER */
+        .footer {
+            background: var(--ml-light);
+            color: #6B7280;
+            text-align: center;
+            padding: var(--spacing-md);
+            border-top: 1px solid #E5E7EB;
+            margin-top: auto;
+            font-size: 0.9rem;
+        }
+
+        .footer p {
+            margin: 0.25rem 0;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 600px) {
+            .form-row, .button-group {
+                grid-template-columns: 1fr;
+            }
+            .header {
+                padding: var(--spacing-md);
+            }
+            .main-content {
+                padding: var(--spacing-md);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <h1 class="logo">Checklist</h1>
+                    <span class="subtitle">Transpaleteira</span>
+                </div>
+                <div class="header-info">
+                    <p class="operation-text">Operação Um - Segurança & Conformidade NR-11</p>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="form-header">
+                <h2>Inspeção de Transpaleteira</h2>
+                <p class="form-subtitle">Preencha este checklist antes de usar o equipamento</p>
+            </div>
+
+            <form id="checklistForm" class="checklist-form">
+                <!-- Operador Info -->
+                <section class="info-section">
+                    <h3 class="section-title">Informações do Operador</h3>
+                    <div class="form-group">
+                        <label for="operatorName">Nome do Operador</label>
+                        <input type="text" id="operatorName" name="operatorName" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="equipmentId">ID da Transpaleteira</label>
+                            <input type="text" id="equipmentId" placeholder="Ex: TP-001" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="inspectionDate">Data da Inspeção</label>
+                            <input type="date" id="inspectionDate" required>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Seção 1 -->
+                <section class="checklist-section">
+                    <div class="section-header">
+                        <h3 class="section-title"><span class="section-number">1</span> Inspeção Visual e Estrutural</h3>
+                        <span class="section-status ok">Pendente</span>
+                    </div>
+                    <div class="checklist-items">
+                        <div class="checklist-item">
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="garfos" data-section="1">
+                                <label for="garfos">
+                                    <span class="item-title">Garfos - Rachaduras e Deformidades</span>
+                                    <span class="item-description">Verifique se há rachaduras, deformidades ou desgastes excessivos</span>
+                                </label>
+                            </div>
+                            <div class="notes-area"><textarea class="item-notes" placeholder="Observações"></textarea></div>
+                        </div>
+                        <div class="checklist-item">
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="rodas" data-section="1">
+                                <label for="rodas">
+                                    <span class="item-title">Rodas e Rolamentos</span>
+                                    <span class="item-description">Inspecione cortes, rachaduras ou dificuldades ao girar</span>
+                                </label>
+                            </div>
+                            <div class="notes-area"><textarea class="item-notes" placeholder="Observações"></textarea></div>
+                        </div>
+                        <div class="checklist-item">
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="vazamentos" data-section="1">
+                                <label for="vazamentos">
+                                    <span class="item-title">Vazamentos de Óleo Hidráulico</span>
+                                    <span class="item-description">Cheque a parte inferior em busca de vazamentos</span>
+                                </label>
+                            </div>
+                            <div class="notes-area"><textarea class="item-notes" placeholder="Observações"></textarea></div>
+                        </div>
+                        <div class="checklist-item">
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="estrutura" data-section="1">
+                                <label for="estrutura">
+                                    <span class="item-title">Estrutura Geral</span>
+                                    <span class="item-description">Verifique peças soltas ou amassados</span>
+                                </label>
+                            </div>
+                            <div class="notes-area"><textarea class="item-notes" placeholder="Observações"></textarea></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Seção 2 -->
+                <section class="checklist-section">
+                    <div class="section-header">
+                        <h3 class="section-title"><span class="section-number">2</span> Sistema Hidráulico e Comandos</h3>
+                        <span class="section-status ok">Pendente</span>
+                    </div>
+                    <div class="checklist-items">
+                        <div class="checklist-item">
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="elevacao" data-section="2">
+                                <label for="elevacao">
+                                    <span class="item-title">Elevação dos Garfos</span>
+                                    <span class="item-description">Teste se sobem e descem suavemente</span>
+                                </label>
+                            </div>
+                            <div class="notes-area"><textarea class="item-notes" placeholder="Observações"></textarea></div>
+                        </div>
+                        <div class="checklist-item">
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="alavancas" data-section="2">
+                                <label for="alavancas">
+                                    <span class="item-title">Alavancas e Botões</span>
+                                    <span class="item-description">Trava do freio e comandos respondendo bem</span>
+                                </label>
+                            </div>
+                            <div class="notes-area"><textarea class="item-notes" placeholder="Observações"></textarea></div>
+                        </div>
+                        <div class="checklist-item">
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="direcao" data-section="2">
+                                <label for="direcao">
+                                    <span class="item-title">Sistema de Direção</span>
+                                    <span class="item-description">Timão move-se livremente e manobra fácil</span>
+                                </label>
+                            </div>
+                            <div class="notes-area"><textarea class="item-notes" placeholder="Observações"></textarea></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Seção 3 -->
+                <section class="checklist-section">
+                    <div class="section-header">
+                        <h3 class="section-title"><span class="section-number">3</span> Equipamentos Elétricos</h3>
+                        <span class="section-status info">Para Elétricas</span>
+                    </div>
+                    <div class="checklist-items">
+                        <div class="checklist-item">
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="bateria" data-section="3">
+                                <label for="bateria">
+                                    <span class="item-title">Bateria</span>
+                                    <span class="item-description">Nível de água, carga e conexões</span>
+                                </label>
+                            </div>
+                            <div class="notes-area"><textarea class="item-notes" placeholder="Observações"></textarea></div>
+                        </div>
+                        <div class="checklist-item">
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="emergencia" data-section="3">
+                                <label for="emergencia">
+                                    <span class="item-title">Botão de Emergência</span>
+                                    <span class="item-description">Corta alimentação imediatamente</span>
+                                </label>
+                            </div>
+                            <div class="notes-area"><textarea class="item-notes" placeholder="Observações"></textarea></div>
+                        </div>
+                        <div class="checklist-item">
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="freios" data-section="3">
+                                <label for="freios">
+                                    <span class="item-title">Freios</span>
+                                    <span class="item-description">Estacionamento e frenagem</span>
+                                </label>
+                            </div>
+                            <div class="notes-area"><textarea class="item-notes" placeholder="Observações"></textarea></div>
+                        </div>
+                        <div class="checklist-item">
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="buzina" data-section="3">
+                                <label for="buzina">
+                                    <span class="item-title">Buzina e Sinais Sonoros</span>
+                                    <span class="item-description">Sinal sonoro funciona</span>
+                                </label>
+                            </div>
+                            <div class="notes-area"><textarea class="item-notes" placeholder="Observações"></textarea></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Observações Gerais -->
+                <section class="info-section">
+                    <h3 class="section-title">Observações Gerais</h3>
+                    <div class="form-group">
+                        <label for="generalNotes">Notas Adicionais</label>
+                        <textarea id="generalNotes" rows="4" placeholder="Adicione observações importantes..."></textarea>
+                    </div>
+                </section>
+
+                <!-- Status -->
+                <section class="status-section">
+                    <div class="status-card">
+                        <div class="status-indicator"></div>
+                        <div class="status-content">
+                            <h4>Status da Inspeção</h4>
+                            <p id="statusMessage">Preencha o checklist para determinar a situação</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Buttons -->
+                <div class="button-group">
+                    <button type="submit" class="btn btn-primary">✓ Finalizar Inspeção</button>
+                    <button type="reset" class="btn btn-secondary">↻ Limpar Formulário</button>
+                </div>
+            </form>
+
+            <!-- Success Message -->
+            <div id="successMessage" class="success-message hidden">
+                <div class="success-content">
+                    <h3>✓ Inspeção Concluída!</h3>
+                    <p>O checklist foi registrado no sistema.</p>
+                    <button type="button" class="btn btn-primary" onclick="location.reload()">Iniciar Nova Inspeção</button>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>Conforme norma NR-11 - Operações com Transpaleteiras</p>
+            <p>Mercado Livre Operações Um | Segurança & Conformidade</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('inspectionDate').value = today;
+            document.getElementById('checklistForm').addEventListener('submit', handleSubmit);
+            document.getElementById('checklistForm').addEventListener('change', updateStatus);
+            document.querySelectorAll('[data-section]').forEach(cb => {
+                cb.addEventListener('change', updateSectionStatus);
+            });
+        });
+
+        function updateStatus() {
+            const allCbs = document.querySelectorAll('[data-section]');
+            const checkedCbs = document.querySelectorAll('[data-section]:checked');
+            const msg = document.getElementById('statusMessage');
+            const indicator = document.querySelector('.status-indicator');
+            const total = allCbs.length;
+            const checked = checkedCbs.length;
+            const percent = Math.round((checked / total) * 100);
+
+            if (checked === 0) {
+                msg.textContent = 'Preencha o checklist para determinar a situação do equipamento';
+                indicator.className = 'status-indicator';
+            } else if (checked < total) {
+                msg.textContent = `Progresso: ${checked} de ${total} itens (${percent}%)`;
+                indicator.className = 'status-indicator';
+            } else {
+                msg.textContent = '✓ Todos os itens verificados. Equipamento liberado para uso.';
+                indicator.className = 'status-indicator complete';
+            }
+        }
+
+        function updateSectionStatus(e) {
+            const section = e.target.dataset.section;
+            const sectionItems = document.querySelectorAll(`[data-section="${section}"]`);
+            const sectionChecked = document.querySelectorAll(`[data-section="${section}"]:checked`);
+            const badge = e.target.closest('.checklist-section')?.querySelector('.section-status');
+
+            if (badge) {
+                if (sectionChecked.length === 0) {
+                    badge.className = 'section-status ok';
+                    badge.textContent = 'Pendente';
+                } else if (sectionChecked.length < sectionItems.length) {
+                    badge.className = 'section-status warning';
+                    badge.textContent = `${sectionChecked.length}/${sectionItems.length}`;
+                } else {
+                    badge.className = 'section-status complete';
+                    badge.textContent = '✓ Completo';
+                }
+            }
+        }
+
+        async function handleSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('operatorName').value.trim();
+            const id = document.getElementById('equipmentId').value.trim();
+            const allCbs = document.querySelectorAll('[data-section]');
+            const checkedCbs = document.querySelectorAll('[data-section]:checked');
+
+            if (!name) { alert('Nome do operador obrigatório'); return; }
+            if (!id) { alert('ID da transpaleteira obrigatório'); return; }
+            if (checkedCbs.length === 0) { alert('Marque pelo menos um item'); return; }
+            if (checkedCbs.length < allCbs.length) {
+                if (!confirm(`Completou ${checkedCbs.length}/${allCbs.length}. Continuar?`)) return;
+            }
+
+            const data = {
+                operador: name,
+                equipamento_id: id,
+                data_inspecao: document.getElementById('inspectionDate').value,
+                observacoes_gerais: document.getElementById('generalNotes').value,
+                itens: []
+            };
+
+            document.querySelectorAll('[data-section]').forEach(cb => {
+                data.itens.push({
+                    id: cb.id,
+                    secao: cb.dataset.section,
+                    verificado: cb.checked,
+                    observacoes: cb.closest('.checklist-item')?.querySelector('.item-notes')?.value || ''
+                });
+            });
+
+            localStorage.setItem('lastChecklist', JSON.stringify({...data, timestamp: new Date().toISOString()}));
+            document.getElementById('checklistForm').style.display = 'none';
+            document.getElementById('successMessage').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
