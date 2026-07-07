@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checklist Transpaleteira - Mercado Livre Operações</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <h1 class="logo">Checklist</h1>
+                    <span class="subtitle">Transpaleteira</span>
+                </div>
+                <div class="header-info">
+                    <p class="operation-text">Operação Um - Segurança & Conformidade NR-11</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Form Container -->
+        <main class="main-content">
+            <div class="form-header">
+                <h2>Inspeção de Transpaleteira</h2>
+                <p class="form-subtitle">Preencha este checklist antes de usar o equipamento</p>
+            </div>
+
+            <form id="checklistForm" class="checklist-form">
+                <!-- Operador Info Section -->
+                <section class="info-section">
+                    <h3 class="section-title">Informações do Operador</h3>
+                    <div class="form-group">
+                        <label for="operatorName">Nome do Operador</label>
+                        <input type="text" id="operatorName" name="operatorName" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="equipmentId">ID da Transpaleteira</label>
+                            <input type="text" id="equipmentId" name="equipmentId" required placeholder="Ex: TP-001">
+                        </div>
+                        <div class="form-group">
+                            <label for="inspectionDate">Data da Inspeção</label>
+                            <input type="date" id="inspectionDate" name="inspectionDate" required>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Seção 1: Inspeção Visual e Estrutural -->
+                <section class="checklist-section">
+                    <div class="section-header">
+                        <h3 class="section-title">
+                            <span class="section-number">1</span>
+                            Inspeção Visual e Estrutural
+                        </h3>
+                        <span class="section-status ok">Pendente</span>
+                    </div>
+
+                    <div class="checklist-items">
+                        <div class="checklist-item">
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="garfos" name="section1" class="item-check" data-section="1">
+                                <label for="garfos">
+                                    <span class="item-title">Garfos - Rachaduras e Deformidades</span>
+                                    <span class="item-description">Verifique se há rachaduras, deformidades ou desgastes excessivos nos garfos</span>
+                                </label>
+                            </div>
+                            <div class="notes-area">
+                                <textarea class="item-notes" placeholder="Observações (opcional)"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="checklist-item">
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="rodas" name="section1" class="item-check" data-section="1">
+                                <label for="rodas">
+                                    <span class="item-title">Rodas e Rolamentos</span>
+                                    <span class="item-description">Inspecione cortes, rachaduras ou dificuldades ao girar</span>
+                                </label>
+                            </div>
+                            <div class="notes-area">
+                                <textarea class="item-notes" placeholder="Observações (opcional)"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="checklist-item">
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="vazamentos" name="section1" class="item-check" data-section="1">
+                                <label for="vazamentos">
+                                    <span class="item-title">Vazamentos de Óleo Hidráulico</span>
+                                    <span class="item-description">Cheque a parte inferior do equipamento em busca de vazamentos</span>
+                                </label>
+                            </div>
+                            <div class="notes-area">
+                                <textarea class="item-notes" placeholder="Observações (opcional)"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="checklist-item">
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="estrutura" name="section1" class="item-check" data-section="1">
+                                <label for="estrutura">
+                                    <span class="item-title">Estrutura Geral</span>
+                                    <span class="item-description">Verifique peças soltas ou amassados que comprometam o uso</span>
+                                </label>
+                            </div>
+                            <div class="notes-area">
+                                <textarea class="item-notes" placeholder="Observações (opcional)"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Seção 2: Sistema Hidráulico e Comandos -->
+                <section class="checklist-section">
+                    <div class="section-header">
+                        <h3 class="section-title">
+                            <span class="section-number">2</span>
+                            Sistema Hidráulico e Comandos
+                        </h3>
+                        <span class="section-status ok">Pendente</span>
+                    </div>
+
+                    <div class="checklist-items">
+                        <div class="checklist-item">
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="elevacao" name="section2" class="item-check" data-section="2">
+                                <label for="elevacao">
+                                    <span class="item-title">Elevação dos Garfos</span>
+                                    <span class="item-description">Teste se os garfos sobem e descem suavemente</span>
+                                </label>
+                            </div>
+                            <div class="notes-area">
+                                <textarea class="item-notes" placeholder="Observações (opcional)"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="checklist-item">
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="alavancas" name="section2" class="item-check" data-section="2">
+                                <label for="alavancas">
+                                    <span class="item-title">Alavancas e Botões</span>
+                                    <span class="item-description">Certifique-se que trava do freio e comandos estão respondendo bem</span>
+                                </label>
+                            </div>
+                            <div class="notes-area">
+                                <textarea class="item-notes" placeholder="Observações (opcional)"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="checklist-item">
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="direcao" name="section2" class="item-check" data-section="2">
+                                <label for="direcao">
+                                    <span class="item-title">Sistema de Direção</span>
+                                    <span class="item-description">Verifique se o timão move-se livremente e manobra está fácil</span>
+                                </label>
+                            </div>
+                            <div class="notes-area">
+                                <textarea class="item-notes" placeholder="Observações (opcional)"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Seção 3: Equipamentos Elétricos (Apenas para Transpaleteiras Elétricas) -->
+                <section class="checklist-section">
+                    <div class="section-header">
+                        <h3 class="section-title">
+                            <span class="section-number">3</span>
+                            Equipamentos Elétricos
+                        </h3>
+                        <span class="section-status info">Para Transpaleteiras Elétricas</span>
+                    </div>
+
+                    <div class="checklist-items">
+                        <div class="checklist-item">
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="bateria" name="section3" class="item-check" data-section="3">
+                                <label for="bateria">
+                                    <span class="item-title">Bateria</span>
+                                    <span class="item-description">Verifique nível de água, carga no painel e conexões firmes</span>
+                                </label>
+                            </div>
+                            <div class="notes-area">
+                                <textarea class="item-notes" placeholder="Observações (opcional)"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="checklist-item">
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="emergencia" name="section3" class="item-check" data-section="3">
+                                <label for="emergencia">
+                                    <span class="item-title">Botão de Emergência</span>
+                                    <span class="item-description">Teste se o interruptor de emergência corta alimentação imediatamente</span>
+                                </label>
+                            </div>
+                            <div class="notes-area">
+                                <textarea class="item-notes" placeholder="Observações (opcional)"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="checklist-item">
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="freios" name="section3" class="item-check" data-section="3">
+                                <label for="freios">
+                                    <span class="item-title">Freios</span>
+                                    <span class="item-description">Teste freio de estacionamento e frenagem ao soltar comandos</span>
+                                </label>
+                            </div>
+                            <div class="notes-area">
+                                <textarea class="item-notes" placeholder="Observações (opcional)"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="checklist-item">
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="buzina" name="section3" class="item-check" data-section="3">
+                                <label for="buzina">
+                                    <span class="item-title">Buzina e Sinais Sonoros</span>
+                                    <span class="item-description">Verifique se o sinal sonoro funciona corretamente</span>
+                                </label>
+                            </div>
+                            <div class="notes-area">
+                                <textarea class="item-notes" placeholder="Observações (opcional)"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Observações Gerais -->
+                <section class="info-section">
+                    <h3 class="section-title">Observações Gerais</h3>
+                    <div class="form-group">
+                        <label for="generalNotes">Notas Adicionais</label>
+                        <textarea id="generalNotes" name="generalNotes" rows="4" placeholder="Adicione qualquer observação importante aqui..."></textarea>
+                    </div>
+                </section>
+
+                <!-- Status e Ações -->
+                <section class="status-section">
+                    <div class="status-card">
+                        <div class="status-indicator ok"></div>
+                        <div class="status-content">
+                            <h4>Status da Inspeção</h4>
+                            <p id="statusMessage">Preencha o checklist para determinar a situação do equipamento</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Buttons -->
+                <div class="button-group">
+                    <button type="submit" class="btn btn-primary">
+                        <span>✓</span> Finalizar Inspeção
+                    </button>
+                    <button type="reset" class="btn btn-secondary">
+                        <span>↻</span> Limpar Formulário
+                    </button>
+                </div>
+            </form>
+
+            <!-- Success Message -->
+            <div id="successMessage" class="success-message hidden">
+                <div class="success-content">
+                    <h3>✓ Inspeção Concluída com Sucesso!</h3>
+                    <p>O checklist foi registrado no sistema.</p>
+                    <button type="button" class="btn btn-small" onclick="location.reload()">Iniciar Nova Inspeção</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Conforme norma NR-11 - Operações com Transpaleteiras</p>
+            <p class="footer-secondary">Mercado Livre Operações Um | Segurança & Conformidade</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
